@@ -1,0 +1,12 @@
+# Technical settings. For text, links and dates, edit the files in _data instead.
+title: INBDE Mentor
+url: "https://inbdementor.com"
+timezone: America/New_York
+plugins:
+  - jekyll-sitemap
+collections:
+  questions:
+    output: false
+exclude:
+  - README.md
+  - DOMAIN-SETUP.md

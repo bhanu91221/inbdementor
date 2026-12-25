@@ -1,0 +1,55 @@
+# All the words on the home page.
+hero:
+  heading: "I have sat where you are sitting."
+  text: "I'm Maleha, a foreign-trained dentist who passed the INBDE. I offer one-on-one and small-group mentoring, planned around the job and the family you already have."
+  button: "Book a free 20-minute call"
+  second_link: "See how it works"
+
+intro:
+  heading: "You know dentistry. Now you need a plan."
+  paragraphs:
+    - "The INBDE is 500 questions over two days, and 200 of them are built around patient cases. You may be studying for it after a shift, or once the house is quiet. It is normal to feel lost at the start."
+    - "I can't add hours to your week. I can help you decide what to study in the hours you have, and what to leave alone."
+  source_text: "Exam format: JCNDE 2027 Candidate Guide"
+  source_url: "https://jcnde.ada.org/inbde"
+  path_heading: "How I got here"
+  path:
+    - { place: "India", role: "BDS, then dentist" }
+    - { place: "Oman", role: "Dentist" }
+    - { place: "Canada", role: "Dental assistant" }
+    - { place: "Florida", role: "Registered dental hygienist" }
+  paper_text: "I was a dentist for about 8 years across India and Oman. I am also first author of a published study on U.S. dental deserts."
+  paper_link: "Read it in Cureus, 2026"
+  paper_url: "https://doi.org/10.7759/cureus.120062"
+
+steps:
+  heading: "How it works"
+  items:
+    - title: "We talk for 20 minutes"
+      text: "It's free. Tell me your exam date, your work hours and the part that worries you most."
+    - title: "We make a plan for your week"
+      text: "We count the hours you really have. Then we choose what comes first, and what can wait."
+    - title: "We meet online and keep going"
+      text: "One-on-one or in a small group. We work through cases, look at what went wrong, and adjust the plan."
+
+offers:
+  heading: "What you get"
+  items:
+    - title: "One-on-one sessions"
+      text: "Time on your weak areas, at your pace. Ask the question you would not ask in a room full of people."
+    - title: "Small groups"
+      text: "A few dentists at a similar stage, talking through cases together. You learn a lot from hearing how someone else thinks."
+    - title: "Study plan review"
+      text: "Already have a plan? Bring it. I'll tell you what I would keep, cut or move."
+  honest_heading: "What I can't give you"
+  honest_text: "I can't promise a pass. I also don't use or share real exam questions. Every practice question here is written from scratch."
+
+question:
+  heading: "Try the daily question"
+  text: "One short case, with the answer and the reasoning. Take a minute before you look."
+
+call:
+  heading: "Start with a conversation"
+  text: "Bring your questions. We'll talk about where you are now and what a sensible next step looks like. If I'm not the right person to help, I'll say so."
+  button: "Choose a time"
+  waiting: "Booking opens soon."

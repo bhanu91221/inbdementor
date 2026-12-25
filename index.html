@@ -1,0 +1,82 @@
+---
+layout: default
+title: "INBDE Mentor | One-on-one help for foreign-trained dentists"
+description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed the exam. One-on-one and small groups, online. Start with a free 20-minute call."
+---
+{%- assign h = site.data.home -%}
+{%- assign s = site.data.settings -%}
+<section class="hero">
+  <div class="say">
+    <h1>{{ h.hero.heading }}</h1>
+    <p class="lede">{{ h.hero.text }}</p>
+    <p class="act">{% include book-button.html label=h.hero.button fallback="#book" %} <a href="#steps">{{ h.hero.second_link }}</a></p>
+    <p class="note">{{ s.launch_line }}</p>
+  </div>
+  <div class="scene">{% include scene.html %}</div>
+</section>
+
+<section class="wrap intro">
+  <figure class="photo">
+    {%- if s.photo != "" %}<img src="{{ s.photo }}" alt="Maleha" width="800" height="1000">
+    {%- else %}<div>Maleha's photo goes here</div>{% endif -%}
+    <figcaption><b>Maleha</b>, BDS, RDH</figcaption>
+  </figure>
+  <div class="text">
+    <h2>{{ h.intro.heading }}</h2>
+    {% for p in h.intro.paragraphs %}<p>{{ p }}</p>{% endfor %}
+    <p class="source"><a href="{{ h.intro.source_url }}">{{ h.intro.source_text }}</a></p>
+    <h3>{{ h.intro.path_heading }}</h3>
+    <ol class="path">{% for stop in h.intro.path %}<li><b>{{ stop.place }}</b>{{ stop.role }}</li>{% endfor %}</ol>
+    <p>{{ h.intro.paper_text }} <a href="{{ h.intro.paper_url }}">{{ h.intro.paper_link }}</a></p>
+  </div>
+</section>
+
+<section class="tint" id="steps">
+  <div class="wrap">
+    <h2>{{ h.steps.heading }}</h2>
+    <ol class="steps">{% for step in h.steps.items %}
+      <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="wrap offers">
+  <h2>{{ h.offers.heading }}</h2>
+  <div>{% for offer in h.offers.items %}
+    <div class="offer"><h3>{{ offer.title }}</h3><p>{{ offer.text }}</p></div>{% endfor %}
+    <div class="offer honest"><h3>{{ h.offers.honest_heading }}</h3><p>{{ h.offers.honest_text }}</p></div>
+  </div>
+</section>
+
+{% assign q = site.questions | sort: "date" | last -%}
+{%- if q -%}
+<section class="tint">
+  <div class="wrap daily">
+    <div>
+      <h2>{{ h.question.heading }}</h2>
+      <p>{{ h.question.text }}</p>
+    </div>
+    <article>
+      {% unless q.reviewed %}<p class="draft"><b>Draft.</b> Maleha has not reviewed this question yet.</p>{% endunless %}
+      <p class="ask">{{ q.question }}</p>
+      <ol class="options">{% for option in q.options %}<li>{{ option }}</li>{% endfor %}</ol>
+      <details>
+        <summary>Show the answer</summary>
+        <p class="answer">The answer is {{ q.answer }}.</p>
+        {{ q.content | markdownify }}
+      </details>
+    </article>
+  </div>
+</section>
+{%- endif %}
+
+<section class="call" id="book">
+  <div class="wrap">
+    <h2>{{ h.call.heading }}</h2>
+    <div>
+      <p>{{ h.call.text }}</p>
+      {% if s.booking_url != "" %}<p><a class="button coral" href="{{ s.booking_url }}">{{ h.call.button }}</a></p>
+      {% else %}<p class="waiting">{{ h.call.waiting }}</p>{% endif %}
+    </div>
+  </div>
+</section>

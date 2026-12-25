@@ -1,0 +1,13 @@
+# Used on every page. Change it here once and the whole site updates.
+
+# Paste the Calendly link between the quotes. While it is empty, the site says "Booking opens soon".
+booking_url: ""
+
+# Shown under the main heading on the home page.
+launch_line: "A new mentoring service, starting January 2027"
+
+# Path to Maleha's photo, for example "assets/img/maleha.jpg". While it is empty, a labelled space is shown.
+photo: ""
+
+# Do not change the wording of this line.
+disclaimer: "INBDE Mentor is independent and is not affiliated with or endorsed by the JCNDE or the ADA."
