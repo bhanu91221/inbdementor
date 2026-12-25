@@ -1,7 +1,6 @@
 ---
 layout: default
-title: "INBDE Mentor | One-on-one help for foreign-trained dentists"
-description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed the exam. One-on-one and small groups, online. Start with a free 20-minute call."
+key: home
 ---
 {%- assign h = site.data.home -%}
 {%- assign s = site.data.settings -%}
@@ -17,7 +16,7 @@ description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed 
 
 <section class="wrap intro">
   <figure class="photo">
-    {%- if s.photo != "" %}<img src="{{ s.photo }}" alt="Maleha" width="800" height="1000">
+    {%- if s.photo.size > 0 %}<img src="{{ s.photo }}" alt="Maleha" width="800" height="1000">
     {%- else %}<div>Maleha's photo goes here</div>{% endif -%}
     <figcaption><b>Maleha</b>, BDS, RDH</figcaption>
   </figure>
@@ -27,7 +26,8 @@ description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed 
     <p class="source"><a href="{{ h.intro.source_url }}">{{ h.intro.source_text }}</a></p>
     <h3>{{ h.intro.path_heading }}</h3>
     <ol class="path">{% for stop in h.intro.path %}<li><b>{{ stop.place }}</b>{{ stop.role }}</li>{% endfor %}</ol>
-    <p>{{ h.intro.paper_text }} <a href="{{ h.intro.paper_url }}">{{ h.intro.paper_link }}</a></p>
+    <p>{{ h.intro.paper_text }}</p>
+    {% include papers.html %}
   </div>
 </section>
 
@@ -55,28 +55,13 @@ description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed 
     <div>
       <h2>{{ h.question.heading }}</h2>
       <p>{{ h.question.text }}</p>
+      <p><a href="daily-question.html">{{ h.question.link }}</a></p>
     </div>
-    <article>
-      {% unless q.reviewed %}<p class="draft"><b>Draft.</b> Maleha has not reviewed this question yet.</p>{% endunless %}
-      <p class="ask">{{ q.question }}</p>
-      <ol class="options">{% for option in q.options %}<li>{{ option }}</li>{% endfor %}</ol>
-      <details>
-        <summary>Show the answer</summary>
-        <p class="answer">The answer is {{ q.answer }}.</p>
-        {{ q.content | markdownify }}
-      </details>
+    <article class="card">
+      {% include question.html q=q %}
     </article>
   </div>
 </section>
 {%- endif %}
 
-<section class="call" id="book">
-  <div class="wrap">
-    <h2>{{ h.call.heading }}</h2>
-    <div>
-      <p>{{ h.call.text }}</p>
-      {% if s.booking_url != "" %}<p><a class="button coral" href="{{ s.booking_url }}">{{ h.call.button }}</a></p>
-      {% else %}<p class="waiting">{{ h.call.waiting }}</p>{% endif %}
-    </div>
-  </div>
-</section>
+{% include call.html %}

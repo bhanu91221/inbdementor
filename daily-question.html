@@ -1,0 +1,25 @@
+---
+layout: default
+key: daily
+---
+{%- assign d = site.data.daily -%}
+{%- assign all = site.questions | sort: "date" | reverse -%}
+<section class="tint">
+  <div class="wrap one">
+    {% for q in all limit:1 %}<article class="card" id="{{ q.slug }}">
+      <h2>{{ q.title }}</h2>
+      <p class="when"><time datetime="{{ q.date | date: '%Y-%m-%d' }}">{{ q.date | date: "%B %-d, %Y" }}</time></p>
+      {% include question.html q=q %}
+    </article>{% endfor %}
+    <p class="small-note">{{ d.note }}</p>
+  </div>
+</section>
+{% if all.size > 1 %}<section class="wrap one">
+  <h2>{{ d.older_heading }}</h2>
+  <div class="older">{% for q in all offset:1 %}
+    <details class="past" id="{{ q.slug }}">
+      <summary><span>{{ q.title }}</span><time datetime="{{ q.date | date: '%Y-%m-%d' }}">{{ q.date | date: "%b %-d, %Y" }}</time></summary>
+      <div>{% include question.html q=q %}</div>
+    </details>{% endfor %}
+  </div>
+</section>{% endif %}

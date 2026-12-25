@@ -1,0 +1,360 @@
+# Settings for the editing page at /admin. Built on Sveltia CMS 5.7.3.
+backend:
+  name: github
+  repo: bhanu91221/inbdementor
+  branch: main
+  auth_methods: [token]
+  commit_messages:
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Delete {{collection}}: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+    deleteMedia: "Delete {{path}}"
+site_url: https://inbdementor.com
+display_url: https://inbdementor.com
+app_title: Edit INBDE Mentor
+logo: { src: ../assets/img/favicon.svg }
+media_folder: assets/img/uploads
+public_folder: assets/img/uploads
+
+collections:
+  # ---------------------------------------------------------------- questions
+  - name: questions
+    label: Daily questions
+    label_singular: Daily question
+    icon: today
+    description: "Add one question a day. The newest date shows at the top of the Daily question page and on the home page. Write your own questions. The JCNDE bans sharing questions remembered from the exam."
+    folder: _questions
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    identifier_field: title
+    summary: "{{date}}: {{title}}"
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    editor: { preview: false }
+    fields: &question
+      - { name: title, label: Short title, widget: string, hint: "For example: Sharp pain on biting" }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD, default: "{{now}}", hint: "The question goes live as soon as you save it, even if this date is in the future." }
+      - &q { name: question, label: Question, widget: text, hint: "Describe the patient, then ask one thing. Your own words only, never a question from the exam." }
+      - &o { name: options, label: Answer choices, label_singular: choice, widget: list, min: 2, max: 6, hint: "The letters A, B, C are added for you, in this order.", field: { name: option, label: Choice, widget: string } }
+      - &a { name: answer, label: Correct answer, widget: select, options: [A, B, C, D, E, F] }
+      - &e { name: body, label: Explanation, widget: markdown, hint: "Why it is right, why the others are not, and one thing to remember." }
+      - &r { name: reviewed, label: I have checked this question, widget: boolean, default: true, required: false, hint: "When this is off, visitors see a Draft label." }
+
+  - name: practice
+    label: Practice cases
+    label_singular: Practice case
+    icon: quiz
+    description: "The cases on the Free resources page."
+    folder: _practice
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}"
+    sortable_fields: { fields: [order, title], default: { field: order, direction: ascending } }
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Short title, widget: string }
+      - { name: order, label: Position on the page, widget: number, value_type: int, default: 6 }
+      - *q
+      - *o
+      - *a
+      - *e
+      - *r
+
+  # -------------------------------------------------------------------- pages
+  - name: pages
+    label: Pages
+    icon: description
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home
+        file: _data/home.yml
+        fields:
+          - &seo
+            name: seo
+            label: For Google and link previews
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: heading, label: Main heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button, widget: string }
+              - { name: second_link, label: Second link, widget: string }
+          - name: intro
+            label: Introduction
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: paragraphs, label: Paragraphs, label_singular: paragraph, widget: list, field: { name: paragraph, label: Paragraph, widget: text } }
+              - { name: source_text, label: Source link text, widget: string }
+              - { name: source_url, label: Source link address, widget: string }
+              - { name: path_heading, label: Path heading, widget: string }
+              - name: path
+                label: Path
+                label_singular: stop
+                widget: list
+                summary: "{{fields.place}}: {{fields.role}}"
+                fields:
+                  - { name: place, label: Place, widget: string }
+                  - { name: role, label: Role, widget: string }
+              - { name: paper_text, label: Line above the papers, widget: text }
+          - name: steps
+            label: How it works
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - &items
+                name: items
+                label: Items
+                label_singular: item
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: offers
+            label: What you get
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - *items
+              - { name: honest_heading, label: Heading of the pink box, widget: string }
+              - { name: honest_text, label: Text of the pink box, widget: text }
+          - name: question
+            label: Daily question section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: link, label: Link, widget: string }
+          - name: call
+            label: Booking section (on every page)
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: button, label: Button, widget: string }
+              - { name: waiting, label: Shown while there is no booking link, widget: string }
+
+      - name: about
+        label: About
+        file: _data/about.yml
+        fields:
+          - *seo
+          - &heading { name: heading, label: Main heading, widget: string }
+          - &lede { name: lede, label: Line under the heading, widget: text }
+          - { name: body, label: Your story, widget: markdown }
+          - { name: papers_heading, label: Heading above the papers, widget: string }
+
+      - name: papers
+        label: Published papers
+        file: _data/papers.yml
+        fields:
+          - name: items
+            label: Papers
+            label_singular: paper
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: about, label: What it is about, widget: string }
+              - { name: journal, label: Journal and year, widget: string }
+              - { name: url, label: Link, widget: string }
+
+      - name: mentoring
+        label: Mentoring
+        file: _data/mentoring.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - name: offers
+            label: Ways to work together
+            label_singular: offer
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: suits, label: Good if, widget: text }
+              - { name: happens, label: What we do, widget: text }
+              - { name: leave, label: You leave with, widget: text }
+          - { name: details_heading, label: Details heading, widget: string }
+          - name: details
+            label: Details (place, time, price)
+            label_singular: detail
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: honest_heading, label: Heading of the pink box, widget: string }
+          - { name: honest, label: Text of the pink box, widget: markdown }
+
+      - name: guide
+        label: INBDE guide
+        file: _data/guide.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - { name: checked, label: When the facts were checked, widget: text, hint: "Change the date each time you check the facts against the JCNDE site." }
+          - { name: official_url, label: Official site, widget: string }
+          - name: what
+            label: What the exam is
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: markdown }
+              - name: days
+                label: Exam days chart
+                label_singular: day
+                widget: list
+                collapsed: true
+                summary: "{{fields.name}}: {{fields.total}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: total, label: Total time, widget: string }
+                  - name: blocks
+                    label: Parts of the day
+                    label_singular: part
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.kind}}, {{fields.minutes}} minutes"
+                    fields:
+                      - { name: kind, label: Kind, widget: select, options: [ { label: Single questions, value: alone }, { label: Cases, value: cases }, { label: Break, value: break }, { label: Other, value: other } ] }
+                      - { name: minutes, label: Minutes, widget: number, value_type: int }
+                      - { name: questions, label: Number of questions, widget: number, value_type: int, required: false }
+                      - { name: name, label: Name (for breaks and other parts), widget: string, required: false }
+              - { name: days_note, label: Note under the chart, widget: text }
+              - { name: areas_heading, label: Content areas heading, widget: string }
+              - name: areas
+                label: Content areas
+                label_singular: area
+                widget: list
+                collapsed: true
+                summary: "{{fields.percent}}% {{fields.name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: percent, label: Percent, widget: number, value_type: int }
+                  - { name: text, label: Text, widget: string }
+              - { name: areas_note, label: Note under the areas, widget: text }
+              - { name: score_heading, label: Scoring heading, widget: string }
+              - { name: score_body, label: Scoring text, widget: markdown }
+          - name: sections
+            label: Other sections
+            label_singular: section
+            widget: list
+            collapsed: true
+            summary: "{{fields.heading}}"
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: body, label: Text, widget: markdown }
+          - { name: links_heading, label: Links heading, widget: string }
+          - name: links
+            label: Official links
+            label_singular: link
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Text, widget: string }
+              - { name: url, label: Address, widget: string }
+
+      - name: daily
+        label: Daily question page
+        file: _data/daily.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - { name: note, label: Note under the questions, widget: text }
+          - { name: older_heading, label: Heading of the older questions, widget: string }
+
+      - name: resources
+        label: Free resources and planner
+        file: _data/resources.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - name: planner
+            label: Study planner
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: reviewed, label: I have checked this planner, widget: boolean, default: false, required: false, hint: "When this is off, visitors see a Draft label." }
+              - name: weeks
+                label: Weeks
+                label_singular: week
+                widget: list
+                collapsed: true
+                summary: "{{fields.focus}}"
+                fields:
+                  - { name: focus, label: Topic, widget: string }
+                  - { name: study, label: What to study, widget: text }
+                  - { name: check, label: Done when, widget: text }
+          - name: practice
+            label: Practice cases section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      - name: faq
+        label: FAQ
+        file: _data/faq.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - name: items
+            label: Questions
+            label_singular: question
+            widget: list
+            collapsed: true
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: markdown }
+
+      - name: contact
+        label: Contact
+        file: _data/contact.yml
+        fields:
+          - *seo
+          - *heading
+          - *lede
+          - { name: call_heading, label: Booking heading, widget: string }
+          - { name: call_text, label: Booking text, widget: text }
+          - { name: form_heading, label: Form heading, widget: string }
+          - { name: form_note, label: Note above the send button, widget: text }
+          - { name: form_sent, label: Shown after a message is sent, widget: string }
+          - { name: form_waiting, label: Shown while the form is switched off, widget: string }
+
+  # ----------------------------------------------------------------- settings
+  - name: settings
+    label: Settings
+    icon: settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Booking link, photo and form
+        file: _data/settings.yml
+        fields:
+          - { name: booking_url, label: Booking link (Calendly), widget: string, required: false, hint: "Paste the full link, starting with https://. While it is empty, the site says booking opens soon." }
+          - { name: launch_line, label: Line under the main heading on the home page, widget: string }
+          - { name: photo, label: Photo of Maleha, widget: image, required: false, hint: "A tall photo works best, about 800 by 1000 pixels." }
+          - { name: form_url, label: Address of the form service, widget: string, required: false, hint: "For example https://formspree.io/f/abcdwxyz. While it is empty, the message form is switched off." }
+          - { name: disclaimer, label: Footer disclaimer, widget: text, hint: "Please keep this wording." }

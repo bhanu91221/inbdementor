@@ -1,0 +1,7 @@
+---
+layout: default
+key: faq
+---
+<div class="wrap faq">{% for i in site.data.faq.items %}
+  <section class="offer"><h2>{{ i.q }}</h2><div>{{ i.a | markdownify }}</div></section>{% endfor %}
+</div>

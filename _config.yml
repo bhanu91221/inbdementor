@@ -4,9 +4,17 @@ url: "https://inbdementor.com"
 timezone: America/New_York
 plugins:
   - jekyll-sitemap
+# A question goes live when it is published, even if its date is in the future.
+future: true
 collections:
   questions:
     output: false
+  practice:
+    output: false
+# The editor in /admin has files that start with an underscore. Jekyll skips those unless they are listed here.
+include:
+  - "_shared-module*"
 exclude:
   - README.md
   - DOMAIN-SETUP.md
+  - ADMIN-GUIDE.md

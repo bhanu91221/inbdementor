@@ -1,0 +1,24 @@
+---
+layout: default
+key: mentoring
+---
+{%- assign m = site.data.mentoring -%}
+<section class="wrap kinds">
+  {% for o in m.offers %}<article>
+    <h2>{{ o.title }}</h2>
+    <dl>
+      <div><dt>Good if</dt><dd>{{ o.suits }}</dd></div>
+      <div><dt>What we do</dt><dd>{{ o.happens }}</dd></div>
+      <div><dt>You leave with</dt><dd>{{ o.leave }}</dd></div>
+    </dl>
+  </article>{% endfor %}
+</section>
+<section class="tint">
+  <div class="wrap offers">
+    <h2>{{ m.details_heading }}</h2>
+    <div>{% for d in m.details %}
+      <div class="offer"><h3>{{ d.label }}</h3><p>{{ d.text }}</p></div>{% endfor %}
+      <div class="offer honest"><h3>{{ m.honest_heading }}</h3><div>{{ m.honest | markdownify }}</div></div>
+    </div>
+  </div>
+</section>

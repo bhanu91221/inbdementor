@@ -1,0 +1,45 @@
+---
+layout: default
+key: guide
+---
+{%- assign g = site.data.guide -%}
+<div class="wrap guide">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#{{ g.what.heading | slugify }}">{{ g.what.heading }}</a></li>
+      <li><a href="#{{ g.what.score_heading | slugify }}">{{ g.what.score_heading }}</a></li>
+      {% for s in g.sections %}<li><a href="#{{ s.heading | slugify }}">{{ s.heading }}</a></li>{% endfor %}
+      <li><a href="#{{ g.links_heading | slugify }}">{{ g.links_heading }}</a></li>
+    </ul>
+  </nav>
+  <div class="prose">
+    <p class="checked">{{ g.checked }} <a href="{{ g.official_url }}">Go to the JCNDE site</a></p>
+    <section id="{{ g.what.heading | slugify }}">
+      <h2>{{ g.what.heading }}</h2>
+      {{ g.what.body | markdownify }}
+      <div class="days">{% for day in g.what.days %}
+        <h3>{{ day.name }} <span>{{ day.total }}</span></h3>
+        <ol>{% for b in day.blocks %}<li class="{{ b.kind }}" style="flex-grow:{{ b.minutes }}">{% if b.questions > 0 %}<b>{{ b.questions }}</b> {% if b.kind == "cases" %}in cases{% else %}questions{% endif %}{% else %}<span class="sr">{{ b.name }}, {{ b.minutes }} minutes</span>{% endif %}</li>{% endfor %}{% if forloop.last %}<li class="rest" style="flex-grow:240" aria-hidden="true"></li>{% endif %}</ol>{% endfor %}
+        <p>{{ g.what.days_note }}</p>
+      </div>
+      <h3>{{ g.what.areas_heading }}</h3>
+      <ul class="areas">{% for a in g.what.areas %}
+        <li><b>{{ a.percent }}%</b><div><strong>{{ a.name }}</strong>{{ a.text }}<i style="width:{{ a.percent | times: 2 }}%"></i></div></li>{% endfor %}
+      </ul>
+      <p>{{ g.what.areas_note }}</p>
+    </section>
+    <section id="{{ g.what.score_heading | slugify }}">
+      <h2>{{ g.what.score_heading }}</h2>
+      {{ g.what.score_body | markdownify }}
+    </section>
+    {% for s in g.sections %}<section id="{{ s.heading | slugify }}">
+      <h2>{{ s.heading }}</h2>
+      {{ s.body | markdownify }}
+    </section>
+    {% endfor %}
+    <section id="{{ g.links_heading | slugify }}">
+      <h2>{{ g.links_heading }}</h2>
+      <ul>{% for l in g.links %}<li><a href="{{ l.url }}">{{ l.title }}</a></li>{% endfor %}</ul>
+    </section>
+  </div>
+</div>

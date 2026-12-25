@@ -1,0 +1,35 @@
+---
+layout: default
+key: resources
+---
+{%- assign r = site.data.resources -%}
+<section class="wrap" id="planner">
+  <h2>{{ r.planner.heading }}</h2>
+  <p>{{ r.planner.text }}</p>
+  {% unless r.planner.reviewed %}<p class="draft"><b>Draft.</b> Maleha has not reviewed this planner yet.</p>{% endunless %}
+  <form class="dates" id="dates" hidden>
+    <label for="exam">Your exam date</label>
+    <input type="date" id="exam">
+    <button type="button" class="button" id="print">Print the planner</button>
+    <p id="dates-note" role="status">Add your date to see when each week starts. It is saved only on this device.</p>
+  </form>
+  <ol class="weeks" id="weeks">{% for w in r.planner.weeks %}
+    <li><p class="week">Week {{ forloop.index }}<time></time></p>
+      <h3>{{ w.focus }}</h3>
+      <p>{{ w.study }}</p>
+      <p class="goal"><b>Done when:</b> {{ w.check }}</p></li>{% endfor %}
+  </ol>
+</section>
+<section class="tint noprint" id="cases">
+  <div class="wrap one">
+    <h2>{{ r.practice.heading }}</h2>
+    <p>{{ r.practice.text }}</p>
+    {% assign cases = site.practice | sort: "order" -%}
+    {% for q in cases %}<article class="card">
+      <h3>{{ q.title }}</h3>
+      {% include question.html q=q %}
+    </article>
+    {% endfor %}<p class="small-note">{{ site.data.daily.note }}</p>
+  </div>
+</section>
+<script src="assets/js/planner.js" defer></script>

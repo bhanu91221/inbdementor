@@ -2,17 +2,23 @@
 
 The website for INBDE Mentor. It is a static site that GitHub Pages builds by itself with Jekyll.
 
-## What to edit
+## Editing
 
-| To change | Edit |
+Use the editing page at `/admin`. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
+
+| Content | File |
 |---|---|
-| Booking link, launch line, photo | `_data/settings.yml` |
-| Words on the home page | `_data/home.yml` |
+| Booking link, photo, launch line, message form | `_data/settings.yml` |
+| Words on each page | `_data/*.yml` |
 | Daily questions, one file each | `_questions/` |
+| Practice cases on the Free resources page | `_practice/` |
 | Menu | `_data/nav.yml` |
 | Colors and layout | `assets/css/site.css` |
+| Fields shown on the editing page | `admin/config.yml` |
 
 A question shows a "Draft" label until its file says `reviewed: true`.
+
+The editing page is [Sveltia CMS](https://github.com/sveltia/sveltia-cms) 5.7.3 (MIT license), stored in `admin/cms` so that no outside script runs next to the token. `admin/index.html` has a security policy that lets the page send data only to GitHub.
 
 The sharing image is `assets/img/share.png` (1200 x 630).
 

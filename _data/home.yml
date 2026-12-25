@@ -1,4 +1,8 @@
 # All the words on the home page.
+seo:
+  title: "INBDE Mentor | One-on-one help for foreign-trained dentists"
+  description: "INBDE mentoring with Maleha, a foreign-trained dentist who passed the exam. One-on-one and small groups, online. Start with a free 20-minute call."
+
 hero:
   heading: "I have sat where you are sitting."
   text: "I'm Maleha, a foreign-trained dentist who passed the INBDE. I offer one-on-one and small-group mentoring, planned around the job and the family you already have."
@@ -18,9 +22,7 @@ intro:
     - { place: "Oman", role: "Dentist" }
     - { place: "Canada", role: "Dental assistant" }
     - { place: "Florida", role: "Registered dental hygienist" }
-  paper_text: "I was a dentist for about 8 years across India and Oman. I am also first author of a published study on U.S. dental deserts."
-  paper_link: "Read it in Cureus, 2026"
-  paper_url: "https://doi.org/10.7759/cureus.120062"
+  paper_text: "I was a dentist for about 8 years across India and Oman. In 2026 I also published two papers as first author:"
 
 steps:
   heading: "How it works"
@@ -47,6 +49,7 @@ offers:
 question:
   heading: "Try the daily question"
   text: "One short case, with the answer and the reasoning. Take a minute before you look."
+  link: "See all daily questions"
 
 call:
   heading: "Start with a conversation"

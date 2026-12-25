@@ -1,4 +1,4 @@
-{%- if site.data.settings.booking_url != "" -%}
+{%- if site.data.settings.booking_url.size > 0 -%}
 <a class="button {{ include.class }}" href="{{ site.data.settings.booking_url }}">{{ include.label }}</a>
 {%- else -%}
 <a class="button {{ include.class }}" href="{{ include.fallback | default: 'index.html#book' }}">{{ include.label }}</a>

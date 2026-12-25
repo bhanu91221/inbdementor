@@ -1,0 +1,12 @@
+{%- assign c = site.data.home.call -%}
+<section class="call" id="book">
+  <div class="wrap">
+    <h2>{{ c.heading }}</h2>
+    <div>
+      <p>{{ c.text }}</p>
+      {% if site.data.settings.booking_url.size > 0 %}<p><a class="button coral" href="{{ site.data.settings.booking_url }}">{{ c.button }}</a></p>
+      {% elsif page.key == "home" %}<p class="waiting">{{ c.waiting }}</p>
+      {% else %}<p><a class="button coral" href="contact.html">{{ site.data.home.hero.button }}</a></p>{% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+seo:
+  title: "Mentoring | INBDE Mentor"
+  description: "One-on-one INBDE sessions, small groups and study plan reviews for foreign-trained dentists. Online, and planned around your week."
+heading: "Three ways to work with me"
+lede: "All of it is online. Start with a free 20-minute call and we'll work out which one fits, or whether you need me at all."
+offers:
+  - title: "One-on-one sessions"
+    suits: "You have clear weak areas, an unusual schedule, or you want to go at your own pace."
+    happens: "You send me what you're stuck on. We work through cases on those topics, and I ask you to explain your thinking out loud."
+    leave: "A short list of what to fix, and what to study before we meet again."
+  - title: "Small groups"
+    suits: "You study better with other people, or you miss having colleagues to talk to."
+    happens: "A few dentists at a similar stage meet and work through cases together. Everyone takes a turn."
+    leave: "Other ways to think about the same patient, and people who expect you next time."
+  - title: "Study plan review"
+    suits: "You already have books and a plan, but you're not sure the plan is right."
+    happens: "We go through your exam date, your free hours and your materials, one week at a time."
+    leave: "A plan with less in it, in a better order."
+details_heading: "The practical part"
+details:
+  - label: "Where"
+    text: "Online, by Zoom."
+  - label: "When"
+    text: "We agree on days and times on the first call. I work too, so I understand evenings and weekends."
+  - label: "Price"
+    text: "Ask on the call. I'll tell you the price before you decide anything."
+  - label: "What to bring"
+    text: "Your exam date if you have one, the hours you can really study, and the topics you avoid."
+honest_heading: "Before you book"
+honest: |-
+  This is mentoring. It is not an accredited course, and I can't promise a pass.
+
+  I don't use or share real exam questions. The JCNDE does not allow it, and it could put your result at risk.

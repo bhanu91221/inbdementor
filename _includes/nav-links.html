@@ -1,1 +1,1 @@
-<ul>{% for item in site.data.nav %}<li><a{% if item.ready %} href="{{ item.file }}"{% endif %}{% if page.url contains item.file %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul>
+<ul>{% for item in site.data.nav %}{% assign path = "/" | append: item.file %}<li><a href="{{ item.file }}"{% if page.url == path %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}</ul>

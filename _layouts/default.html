@@ -1,16 +1,22 @@
+{%- assign seo = site.data[page.key].seo -%}
+{%- assign title = seo.title | default: page.title -%}
+{%- assign description = seo.description | default: page.description -%}
+{%- assign canonical = page.url | replace: "index.html", "" | replace: ".html", "" | prepend: site.url -%}
+{%- if page.key == "home" %}{% assign book = "#book" %}{% else %}{% assign book = "contact.html" %}{% endif -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
-{% assign canonical = page.url | replace: "index.html", "" | replace: ".html", "" | prepend: site.url -%}
+{% if page.lost %}<base href="/">
+<meta name="robots" content="noindex">{% endif %}
+<title>{{ title | escape }}</title>
+<meta name="description" content="{{ description | escape }}">
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ page.title }}">
-<meta property="og:description" content="{{ page.description }}">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ description | escape }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{{ site.url }}/assets/img/share.png">
 <meta property="og:image:width" content="1200">
@@ -23,23 +29,35 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+{% unless page.lost %}<a class="skip" href="#main">Skip to main content</a>{% endunless %}
 <header class="top">
-  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M10 6l1.6 11.5L10.5 26M11.8 18H21l1 8"/></svg>INBDE Mentor</a>
+  <a class="brand" href="index.html">{% include logo.html %}INBDE Mentor</a>
   <details class="menu">
     <summary>Menu</summary>
     <nav aria-label="Main">{% include nav-links.html %}</nav>
   </details>
   <nav class="wide" aria-label="Main">{% include nav-links.html %}</nav>
-  {% if page.url == "/" or page.url == "/index.html" %}{% assign book = "#book" %}{% else %}{% assign book = "index.html#book" %}{% endif -%}
   {% include book-button.html label="Book a free call" class="small" fallback=book %}
 </header>
 <main id="main">
+{% if page.key != "home" -%}
+{%- assign d = site.data[page.key] -%}
+<div class="head">
+  <div>
+    <h1>{{ d.heading | default: page.heading }}</h1>
+    <p>{{ d.lede | default: page.lede }}</p>
+  </div>
+  {% include lamp.html %}
+</div>
+{%- endif %}
 {{ content }}
+{% unless page.key == "contact" or page.key == "home" -%}
+{% include call.html %}
+{%- endunless %}
 </main>
 <footer>
   <div class="wrap">
-    <p class="brand">INBDE Mentor</p>
+    <a class="brand" href="index.html">{% include logo.html %}INBDE Mentor</a>
     <nav aria-label="Footer">{% include nav-links.html %}</nav>
     <p class="fine">{{ site.data.settings.disclaimer }}</p>
   </div>

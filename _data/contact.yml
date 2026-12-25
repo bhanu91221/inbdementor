@@ -1,0 +1,11 @@
+seo:
+  title: "Book a call or send a message | INBDE Mentor"
+  description: "Book a free 20-minute call with Maleha, or send a message about your INBDE plans."
+heading: "Let's talk"
+lede: "Book a time, or write to me first. Both are free."
+call_heading: "Book a free 20-minute call"
+call_text: "Choose a time that suits you. We'll talk about where you are now, and what to do next."
+form_heading: "Or send me a message"
+form_note: "Please don't send health details, ID documents or passwords."
+form_sent: "Thank you. Your message was sent."
+form_waiting: "The message form opens soon."

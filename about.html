@@ -1,0 +1,17 @@
+---
+layout: default
+key: about
+---
+{%- assign a = site.data.about -%}
+<section class="wrap intro story">
+  <figure class="photo">
+    {%- if site.data.settings.photo.size > 0 %}<img src="{{ site.data.settings.photo }}" alt="Maleha" width="800" height="1000">
+    {%- else %}<div>Maleha's photo goes here</div>{% endif -%}
+    <figcaption><b>Maleha</b>, BDS, RDH</figcaption>
+  </figure>
+  <div class="text prose">
+    {{ a.body | markdownify }}
+    <h2>{{ a.papers_heading }}</h2>
+    {% include papers.html %}
+  </div>
+</section>

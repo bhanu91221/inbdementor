@@ -1,0 +1,100 @@
+seo:
+  title: "INBDE guide for foreign-trained dentists | INBDE Mentor"
+  description: "What the INBDE is, who takes it, how to apply with a foreign dental degree, how to plan your study and which mistakes to avoid. Checked against the JCNDE guide."
+heading: "The INBDE, in plain words"
+lede: "What the exam is, who takes it, how to plan for it, and the mistakes that cost people time and money."
+checked: "Exam facts checked on December 25, 2026, against the JCNDE's 2027 Candidate Guide. Rules and fees change, so read the official guide before you apply or pay."
+official_url: "https://jcnde.ada.org/inbde"
+
+what:
+  heading: "What the exam is"
+  body: |-
+    INBDE stands for Integrated National Board Dental Examination. It replaced the older NBDE Part I and Part II. State dental boards use it to help decide who is qualified for a dental license. Every U.S. licensing jurisdiction recognizes it.
+
+    Passing the INBDE does not give you a license. Each state has its own other requirements, so check the state where you want to work.
+
+    There are 500 questions over two days. The two days must be at the same test center and within seven days of each other. Of the 500, 300 stand alone and 200 are part of patient cases.
+  days:
+    - name: "Day 1"
+      total: "8 hours 15 minutes"
+      blocks:
+        - { kind: "other", minutes: 15, name: "Tutorial" }
+        - { kind: "alone", minutes: 105, questions: 100 }
+        - { kind: "break", minutes: 15, name: "Break" }
+        - { kind: "alone", minutes: 105, questions: 100 }
+        - { kind: "break", minutes: 30, name: "Break" }
+        - { kind: "alone", minutes: 105, questions: 100 }
+        - { kind: "break", minutes: 15, name: "Break" }
+        - { kind: "cases", minutes: 105, questions: 60 }
+    - name: "Day 2"
+      total: "4 hours 15 minutes"
+      blocks:
+        - { kind: "other", minutes: 15, name: "Tutorial" }
+        - { kind: "cases", minutes: 105, questions: 70 }
+        - { kind: "break", minutes: 15, name: "Break" }
+        - { kind: "cases", minutes: 105, questions: 70 }
+        - { kind: "other", minutes: 15, name: "Survey" }
+  days_note: "Every section is 105 minutes. The tutorial, the breaks and the survey at the end are optional."
+  areas_heading: "What the questions cover"
+  areas:
+    - { name: "Oral health management", percent: 42, text: "Treating and preventing disease" }
+    - { name: "Diagnosis and treatment planning", percent: 36, text: "Finding the problem and choosing what to do" }
+    - { name: "Practice and profession", percent: 22, text: "Ethics, U.S. rules, infection control, evidence, working with a team" }
+  areas_note: "Basic sciences are mixed into all three. You are asked to use them, not only to recall them."
+  score_heading: "How it is scored"
+  score_body: |-
+    You need a scale score of 75. The scale runs from 49 to 99, so 75 is not 75 percent correct.
+
+    If you pass, the report says only "pass." If you don't, it shows your score and how you did in each area. There is no penalty for guessing, so answer every question. Most results come within three weeks, and the aim is no more than four.
+
+sections:
+  - heading: "Who takes it"
+    body: |-
+      Anyone who wants a U.S. dental license. That includes dental students in the U.S. and dentists who trained abroad.
+
+      If your dental school is not accredited by CODA, the U.S. accrediting body, you apply like this:
+
+      1. **Get a DENTPIN.** This is your ID number for U.S. dental exams and applications.
+      2. **Order an ECE report.** Educational Credential Evaluators (ECE) must confirm that you graduated, and that your education is equivalent to a CODA-accredited program. Start this early.
+      3. **Apply and pay.** The exam fee is $890. Dentists from non-CODA programs also pay a $435 processing fee. That makes $1,325, and it is not refundable.
+      4. **Book your two days at Prometric.** Once your application is processed, you normally have six months to test.
+
+      The name on your application must match your ID exactly. If it does not, you will not be allowed to test, and you lose the fee.
+
+      Advanced standing programs set their own rules about the INBDE. Check each program's page before you choose a date.
+  - heading: "If you don't pass the first time"
+    body: |-
+      You can try again, with a new application and a new fee each time.
+
+      - Wait at least 60 days between attempts.
+      - You can test up to four times in 12 months.
+      - You have five years or five attempts, whichever comes first. After that, you can test once every six months.
+
+      Your report also shows the areas where you were weak. Start the next plan from that page.
+  - heading: "How to plan"
+    body: |-
+      1. **Start the paperwork first.** Your ECE report can take longer than you expect. Book the exam when you know you can apply.
+      2. **Count your real hours.** Look at last week, not at your best week. Six honest hours are better than fifteen on paper.
+      3. **Test yourself before you read.** The JCNDE has free practice questions. Do them early to find your weak topics.
+      4. **Study by patient problem.** Take one complaint, such as a swollen face. Follow it through anatomy, microbiology, drugs and treatment.
+      5. **Do cases from the first week.** Don't save them for the end.
+      6. **Keep a mistakes list.** Write down why you got it wrong: you didn't know it, you misread it, or you changed your answer.
+      7. **Rehearse a long day.** Do four timed blocks in one day, at least once.
+      8. **Slow down in the last week.** Go over your mistakes list. Sleep.
+
+      The JCNDE says to use textbooks and lecture notes as your main sources. It does not recommend any review course, mentor or question bank. That includes me.
+  - heading: "Common mistakes"
+    body: |-
+      - **Paying before the documents are ready.** Your six months start when the application is processed.
+      - **Studying what you already like.** It feels good and changes little.
+      - **Leaving cases to the end.** They are 200 of the 500 questions.
+      - **Skipping practice and profession.** It is 22% of the exam. Consent, privacy, records and safety rules may not work the way you learned at home.
+      - **Thinking only of how it was done back home.** Answer for a U.S. general dentist following current guidance.
+      - **Using "remembered" questions.** Sharing or using them breaks the exam rules. Your result can be voided.
+      - **Changing books every two weeks.** Choose a small set and finish it.
+links_heading: "Official links"
+links:
+  - { title: "INBDE home page", url: "https://jcnde.ada.org/inbde" }
+  - { title: "2027 Candidate Guide (PDF)", url: "https://jcnde.ada.org/-/media/project/ada-organization/ada/jcnde/files/2027_inbde_candidate_guide.pdf" }
+  - { title: "How to apply", url: "https://jcnde.ada.org/inbde/inbde-apply" }
+  - { title: "Free practice questions and how to prepare", url: "https://jcnde.ada.org/inbde/inbde-prepare" }

@@ -1,0 +1,3 @@
+<ul class="papers">{% for p in site.data.papers.items %}
+  <li><a href="{{ p.url }}">{{ p.title }}</a><span>{{ p.about }}. {{ p.journal }}</span></li>{% endfor %}
+</ul>

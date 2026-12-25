@@ -1,0 +1,9 @@
+{%- assign q = include.q -%}
+{% unless q.reviewed %}<p class="draft"><b>Draft.</b> Maleha has not reviewed this question yet.</p>{% endunless %}
+<p class="ask">{{ q.question }}</p>
+<ol class="options">{% for option in q.options %}<li>{{ option }}</li>{% endfor %}</ol>
+<details>
+  <summary>Show the answer</summary>
+  <p class="answer">The answer is {{ q.answer }}.</p>
+  {{ q.content | markdownify }}
+</details>

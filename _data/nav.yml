@@ -1,8 +1,8 @@
-# Menu order. A page with ready: false shows in the menu but is not a link yet.
-- { title: "About", file: "about.html", ready: false }
-- { title: "Mentoring", file: "mentoring.html", ready: false }
-- { title: "INBDE guide", file: "inbde-guide.html", ready: false }
-- { title: "Daily question", file: "daily-question.html", ready: false }
-- { title: "Free resources", file: "resources.html", ready: false }
-- { title: "FAQ", file: "faq.html", ready: false }
-- { title: "Contact", file: "contact.html", ready: false }
+# Menu order.
+- { title: "About", file: "about.html" }
+- { title: "Mentoring", file: "mentoring.html" }
+- { title: "INBDE guide", file: "inbde-guide.html" }
+- { title: "Daily question", file: "daily-question.html" }
+- { title: "Free resources", file: "resources.html" }
+- { title: "FAQ", file: "faq.html" }
+- { title: "Contact", file: "contact.html" }
