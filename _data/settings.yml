@@ -1,7 +1,7 @@
 # Used on every page. Change it here once and the whole site updates.
 
 # Paste the Calendly link between the quotes. While it is empty, the site says "Booking opens soon".
-booking_url: ""
+booking_url: "https://calendly.com/malehak317"
 
 # Shown under the main heading on the home page.
 launch_line: "A new mentoring service, starting January 2027"
