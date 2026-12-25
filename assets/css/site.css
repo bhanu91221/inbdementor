@@ -208,6 +208,14 @@ button:disabled{cursor:default}
 #message-status{margin:14px 0 0;font-weight:600}
 #message-status:empty{display:none}
 
+/* testimonials */
+.voices>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px clamp(32px,4vw,56px);margin-top:40px}
+.voices figure{margin:0;display:flex;flex-direction:column;border-top:3px solid var(--coral);padding-top:22px;max-width:640px}
+.voices blockquote{margin:0 0 20px}
+.voices blockquote p{font:480 1.25rem/1.5 var(--serif);color:var(--teal);margin:0}
+.voices figcaption{margin-top:auto;color:var(--soft)}
+.voices b{display:block;color:var(--ink);font-weight:650}
+
 /* call */
 .call{background:var(--teal);color:#eef5f2}
 .call .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:start}

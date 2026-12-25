@@ -51,6 +51,9 @@ question:
   text: "One short case, with the answer and the reasoning. Take a minute before you look."
   link: "See all daily questions"
 
+testimonials:
+  heading: "What dentists say"
+
 call:
   heading: "Start with a conversation"
   text: "Bring your questions. We'll talk about where you are now and what a sensible next step looks like. If I'm not the right person to help, I'll say so."

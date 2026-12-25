@@ -1,0 +1,14 @@
+{%- comment -%} Shows only testimonials with permission turned on. With none, the whole section is left out. {%- endcomment -%}
+{%- assign shown = site.testimonials | where: "permission", true | sort: "date" | reverse -%}
+{%- if shown.size > 0 -%}
+{%- assign most = include.limit | default: 100 -%}
+<section class="wrap voices" id="testimonials">
+  <h2>{{ site.data.home.testimonials.heading }}</h2>
+  <div>{% for t in shown limit:most %}
+    <figure>
+      <blockquote><p>{{ t.quote | escape | newline_to_br }}</p></blockquote>
+      <figcaption><b>{{ t.name | escape }}</b>{% if t.detail.size > 0 %}{{ t.detail | escape }}{% endif %}</figcaption>
+    </figure>{% endfor %}
+  </div>
+</section>
+{%- endif -%}

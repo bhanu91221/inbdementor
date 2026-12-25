@@ -12,6 +12,7 @@ Use the editing page at `/admin`. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
 | Words on each page | `_data/*.yml` |
 | Daily questions, one file each | `_questions/` |
 | Practice cases on the Free resources page | `_practice/` |
+| Testimonials, one file each, shown only with permission | `_testimonials/` |
 | Menu | `_data/nav.yml` |
 | Colors and layout | `assets/css/site.css` |
 | Fields shown on the editing page | `admin/config.yml` |

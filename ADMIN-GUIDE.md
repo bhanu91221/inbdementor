@@ -30,6 +30,16 @@ The question is live in about a minute or two. It goes to the top of the Daily q
 
 Write every question yourself. The JCNDE bans sharing questions remembered from the exam, in whole or in part.
 
+## Add a testimonial
+
+1. Ask the student for a few sentences, and for written permission to show them on the website. An email or message is enough. Keep it.
+2. Click **Testimonials**, then **New**. Fill in their words, the name they want shown, and a short line about them.
+3. Turn on **This is a real student and I have their written permission**, then click **Save**.
+
+The section appears on the Home and Mentoring pages when there is at least one. Home shows the latest three. To take one down, turn the permission off or delete it.
+
+Use only real words from real students. The [FTC rule on testimonials](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers) bans made-up ones. If a student got something in return, such as a free session, say so in the line about them.
+
 ## Check the draft questions
 
 Six questions and the study planner say "Draft" until Maleha checks them.

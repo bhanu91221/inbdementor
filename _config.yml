@@ -11,6 +11,8 @@ collections:
     output: false
   practice:
     output: false
+  testimonials:
+    output: false
 # The editor in /admin has files that start with an underscore. Jekyll skips those unless they are listed here.
 include:
   - "_shared-module*"
