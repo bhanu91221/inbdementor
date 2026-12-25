@@ -39,9 +39,14 @@ GitHub will say the DNS check failed. That is expected until step 2 is done.
    | AAAA | @ | 2606:50c0:8001::153 |
    | AAAA | @ | 2606:50c0:8002::153 |
    | AAAA | @ | 2606:50c0:8003::153 |
-   | CNAME | www | bhanu91221.github.io |
+   | A | www | 185.199.108.153 |
+   | A | www | 185.199.109.153 |
+   | A | www | 185.199.110.153 |
+   | A | www | 185.199.111.153 |
 
-   The CNAME value has no `https://` and no repository name.
+   The four AAAA records are optional.
+
+   GitHub's own guide suggests a CNAME for `www` that points to `<user>.github.io`. We use A records so that no GitHub username shows in the DNS. If there is a `www` CNAME, delete it first, because a CNAME cannot sit beside other records with the same name.
 
 IONOS may warn that the domain will no longer be connected to its web hosting. That is what we want.
 
@@ -52,13 +57,13 @@ IONOS says changes can take up to 1 hour. GitHub says up to 24 hours.
 1. Go back to **Settings**, then **Pages**. Wait until the DNS check passes.
 2. Tick **Enforce HTTPS**. This box can also take up to 24 hours to become available.
 
-## 4. GitHub: verify the domain (recommended)
+## 4. GitHub: verify the domain (optional)
 
-This stops anyone else from using the domain on GitHub Pages.
+This stops anyone else from using the domain on GitHub Pages. The record's name contains the GitHub username of the owner, and anyone can look it up in the DNS.
 
 1. Click your profile picture, then **Settings**, then **Pages**, then **Add a domain**.
 2. Enter `inbdementor.com`. GitHub shows a TXT record.
-3. Add it in IONOS as a **TXT** record. The host name is `_github-pages-challenge-bhanu91221`. Copy the value from GitHub.
+3. Add it in IONOS as a **TXT** record. Copy the host name and the value from GitHub.
 4. Return to GitHub and click **Verify**. Leave the TXT record in place.
 
 ## 5. Free SSL, and forwarding the other three domains
@@ -115,8 +120,8 @@ Test it by opening `https://inbdementor.ca` and `https://www.inbdementor.ca`.
 
 This is optional. The site gets its SSL from GitHub either way.
 
-1. Add the domain to Cloudflare as above, but use the nine GitHub records from step 2 in place of the two placeholder records.
-2. Set all nine to **DNS only** (gray cloud). If they are proxied, GitHub cannot check the domain and may fail to issue its certificate.
+1. Add the domain to Cloudflare as above, but use the GitHub records from step 2 in place of the two placeholder records.
+2. Set all of them to **DNS only** (gray cloud). If they are proxied, GitHub cannot check the domain and may fail to issue its certificate.
 3. Make sure that Cloudflare also has these email records before you change the nameservers. Set every CNAME to **DNS only**.
 
    | Type | Name | Value |
