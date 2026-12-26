@@ -15,15 +15,12 @@ key: home
 </section>
 
 <section class="wrap intro">
-  <figure class="photo">
-    {%- if s.photo.size > 0 %}<img src="{{ s.photo }}" alt="Maleha" width="800" height="1000">
-    {%- else %}<div>Maleha's photo goes here</div>{% endif -%}
-    <figcaption><b>Maleha</b>, BDS, RDH</figcaption>
-  </figure>
   <div class="text">
     <h2>{{ h.intro.heading }}</h2>
     {% for p in h.intro.paragraphs %}<p>{{ p }}</p>{% endfor %}
     <p class="source"><a href="{{ h.intro.source_url }}">{{ h.intro.source_text }}</a></p>
+  </div>
+  <div class="text">
     <h3>{{ h.intro.path_heading }}</h3>
     <ol class="path">{% for stop in h.intro.path %}<li><b>{{ stop.place }}</b>{{ stop.role }}</li>{% endfor %}</ol>
     <p>{{ h.intro.paper_text }}</p>

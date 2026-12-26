@@ -6,9 +6,6 @@ booking_url: "https://calendly.com/inbdementor"
 # Shown under the main heading on the home page.
 launch_line: "A new mentoring service, starting January 2027"
 
-# Path to Maleha's photo, for example "assets/img/maleha.jpg". While it is empty, a labelled space is shown.
-photo: ""
-
 # Web address of the form service that receives messages from the Contact page,
 # for example "https://formspree.io/f/abcdwxyz". While it is empty, the form is switched off.
 form_url: ""

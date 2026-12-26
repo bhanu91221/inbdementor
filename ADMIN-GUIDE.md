@@ -48,10 +48,10 @@ Six questions and the study planner say "Draft" until Maleha checks them.
 2. Read it and correct anything you want to change.
 3. Turn on **I have checked this question** (or planner) and click **Save**.
 
-## Change text, links and the photo
+## Change text and links
 
 - **Pages** has the words of every page, the FAQ and the published papers.
-- **Settings** has the booking link, the photo, the launch line and the message form.
+- **Settings** has the booking link, the launch line and the message form.
 
 There is no separate publish button. **Save** puts the change on the live site.
 

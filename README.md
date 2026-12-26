@@ -8,7 +8,7 @@ Use the editing page at `/admin`. See [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
 
 | Content | File |
 |---|---|
-| Booking link, photo, launch line, message form | `_data/settings.yml` |
+| Booking link, launch line, message form | `_data/settings.yml` |
 | Words on each page | `_data/*.yml` |
 | Daily questions, one file each | `_questions/` |
 | Practice cases on the Free resources page | `_practice/` |

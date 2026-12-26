@@ -376,11 +376,10 @@ collections:
     editor: { preview: false }
     files:
       - name: site
-        label: Booking link, photo and form
+        label: Booking link and form
         file: _data/settings.yml
         fields:
           - { name: booking_url, label: Booking link (Calendly), widget: string, required: false, hint: "Paste the full link, starting with https://. While it is empty, the site says booking opens soon." }
           - { name: launch_line, label: Line under the main heading on the home page, widget: string }
-          - { name: photo, label: Photo of Maleha, widget: image, required: false, hint: "A tall photo works best, about 800 by 1000 pixels." }
           - { name: form_url, label: Address of the form service, widget: string, required: false, hint: "For example https://formspree.io/f/abcdwxyz. While it is empty, the message form is switched off." }
           - { name: disclaimer, label: Footer disclaimer, widget: text, hint: "Please keep this wording." }
