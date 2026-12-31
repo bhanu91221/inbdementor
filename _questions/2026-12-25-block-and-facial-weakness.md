@@ -1,6 +1,6 @@
 ---
 title: Facial weakness after a nerve block
-date: 2026-12-25
+date: 2026-12-24
 question: You give a healthy 34-year-old an inferior alveolar nerve block. A few minutes later he cannot close his eye on that side, and the corner of his mouth droops. He is calm, his speech is clear and both arms are strong. What is the most likely cause?
 options:
   - The solution went into a blood vessel
