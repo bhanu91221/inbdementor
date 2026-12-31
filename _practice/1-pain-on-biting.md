@@ -6,7 +6,7 @@ options:
   - A panoramic radiograph
   - A bite test on one cusp at a time
   - A second periapical radiograph in six months
-  - A course of antibiotics to see if the pain settles
+  - A course of antibiotics to see if the pain settles.
 answer: B
 reviewed: true
 ---
