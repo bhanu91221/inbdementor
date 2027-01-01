@@ -1,6 +1,6 @@
 ---
 title: 'Topic: Oral pathology / Odontogenic cysts & tumors'
-date: 2027-01-01
+date: 2026-01-04
 question: A 21-year-old patient presents for evaluation of an unerupted mandibular left third molar. Panoramic imaging shows a well-corticated, unilocular radiolucency attached to the cementoenamel junction and surrounding the crown of the impacted tooth, with no cortical expansion or root resorption. Which lesion is most likely?
 options:
   - A. Dentigerous cyst
